@@ -1,92 +1,27 @@
-# Real-Time Human Identification & Emotion Analysis
+# Real-time facial-expression recognition: an early experiment
 
-> Python + OpenCV computer vision system for real-time gender 
-> classification, height estimation, and emotion detection. 
-> Proof-of-concept for retail footfall analytics.
+> **Status: experimental and documentation only.** This repository holds no code, trained model, data or evaluation results. It records an early learning exercise and its limits.
 
----
+## What was explored
 
-## Business Problem
+An early notebook sketched a real-time pipeline in Python:
 
-Retailers and venue operators lack real-time insight into customer 
-demographics and emotional responses on the shop floor. Manual 
-observation is slow, inconsistent, and unscalable. This project 
-builds a computer vision proof-of-concept that automatically 
-captures customer demographic data and sentiment signals in 
-real time — enabling data-driven decisions in retail analytics, 
-customer experience, and store layout optimisation.
+1. Detect faces in webcam frames with an OpenCV Haar cascade.
+2. Pass each face crop to a pre-trained facial-expression classifier (Keras) and draw the predicted label on the frame.
 
----
+The notebook used a placeholder model path, so no trained model or accuracy figures came out of it. Ideas such as gender classification and height estimation were considered but **not implemented**.
 
-## Solution
+## Limitations: please read
 
-Built a real-time video analysis system using Python and OpenCV 
-that detects and classifies:
-- **Gender** — binary classification from facial features
-- **Height estimation** — using bounding box proportions and 
-  reference calibration
-- **Emotion detection** — classifying facial expressions into 
-  core emotional states (happy, neutral, surprised, sad, angry)
+- A facial-expression classifier predicts a **label for how a face looks**, not what a person feels. It is not a reliable measure of anyone's emotional state.
+- Accuracy varies with lighting, camera angle, occlusion and who is in the training data, and can differ across demographic groups.
+- Inferring gender or other personal characteristics from faces is unreliable and raises serious fairness and privacy concerns. It is not part of this work and should not be presented as fact about any individual.
+- Any use involving real people would need a legal and ethical assessment under GDPR and the EU AI Act, which restricts emotion-recognition systems. This exercise was never deployed and is not suitable for decisions about people.
 
----
+## Tools
 
-## Use Cases
-
-- Retail footfall demographic analysis
-- In-store customer sentiment monitoring
-- Queue management and wait-time emotional impact analysis
-- Event and venue audience analytics
-- Proof-of-concept for smart retail and digital signage targeting
-
----
-
-## Methods
-
-**1. Face Detection**
-- Haar Cascade / DNN-based face detector (OpenCV)
-- Real-time bounding box identification
-
-**2. Gender Classification**
-- Pre-trained deep learning model for binary gender prediction
-- Confidence score output
-
-**3. Emotion Detection**
-- Facial Action Coding System (FACS)-inspired feature extraction
-- Classification into 7 core emotional states
-- Frame-by-frame real-time prediction
-
-**4. Height Estimation**
-- Reference object calibration approach
-- Bounding box pixel-to-real-world mapping
-
----
-
-## Tools & Technologies
-
-| Category | Tools |
-|---|---|
-| Language | Python |
-| Computer Vision | OpenCV |
-| Deep Learning | TensorFlow / Keras |
-| Data Processing | NumPy, Pandas |
-| Visualisation | Matplotlib |
-| Environment | Jupyter Notebook |
-
----
-
-## Ethical Note
-
-This project is a technical proof-of-concept built for academic 
-and analytical research purposes. Any real-world deployment would 
-require full compliance with GDPR, the EU AI Act, and applicable 
-data protection regulations, including explicit user consent and 
-transparent data handling policies.
-
----
+Python · OpenCV · TensorFlow/Keras · Jupyter
 
 ## Author
 
-**Basant Kumar** — Business Analyst | Data & AI Analytics  
-MSc Business Analytics, Maynooth University  
-[LinkedIn](https://linkedin.com/in/basantsingh-) | 
-[GitHub](https://github.com/Basantsingh607)
+**Basant Kumar** · [Portfolio](https://basant-kumar.netlify.app/) · [GitHub](https://github.com/basant-kumarr) · [LinkedIn](https://www.linkedin.com/in/basantsingh-/)
